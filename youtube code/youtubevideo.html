@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Video Thumbnail Gallery</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: #f7f7f7;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .video-thumb {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .video-thumb:hover {
+            transform: scale(1.03);
+        }
+
+        .video-thumb img {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 50%;
+        }
+
+        .video-frame {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 12px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Video Gallery</h2>
+
+    <div class="gallery">
+        <!-- Thumbnail 1 -->
+        <div class="video-thumb" onclick="playVideo(this, 'https://www.youtube.com/embed/tgbNymZ7vqY')">
+            <img src="https://img.youtube.com/vi/tgbNymZ7vqY/0.jpg" alt="Video 1">
+            <div class="play-icon">▶</div>
+        </div>
+
+        <!-- Thumbnail 2 -->
+        <div class="video-thumb" onclick="playVideo(this, 'https://www.youtube.com/embed/oUFJJNQGwhk')">
+            <img src="https://img.youtube.com/vi/oUFJJNQGwhk/0.jpg" alt="Video 2">
+            <div class="play-icon">▶</div>
+        </div>
+
+        <!-- Thumbnail 3 -->
+        <div class="video-thumb" onclick="playVideo(this, 'https://www.youtube.com/embed/ysz5S6PUM-U')">
+            <img src="https://img.youtube.com/vi/ysz5S6PUM-U/0.jpg" alt="Video 3">
+            <div class="play-icon">▶</div>
+        </div>
+    </div>
+
+    <script>
+        function playVideo(element, url) {
+            const iframe = document.createElement('iframe');
+            iframe.src = url + "?autoplay=1";
+            iframe.className = 'video-frame';
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+
+            element.innerHTML = "";
+            element.appendChild(iframe);
+            iframe.style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
